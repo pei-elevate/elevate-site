@@ -40,7 +40,6 @@ export const hero = {
   line1: { text: 'From', struck: 'Paperwork' },
   line2: { text: 'To', highlight: 'Full Control' },
   subtitle: 'Information System for the Management and Inspection of Municipal Elevators',
-  cta: 'Learn more',
 }
 
 export const links = {
@@ -67,27 +66,27 @@ export const features: Feature[] = [
   {
     title: 'Elevator Register',
     description:
-      'Identification, location, building and owner, installation licence, inspection history and current status, imported from urban planning licences and the daily request intake.',
+      'Register of every elevator in the municipality: maintenance companies submit new elevators, the urban planning sector logs elevator notices, and the elevator manager reviews and approves each registration.',
   },
   {
     title: 'Inspection Request Management',
     description:
-      'Online form for condominiums and owners to submit inspection requests, with validation, automatic linking to the elevator record, and multi-criteria search and filtering.',
+      'Inspection requests are received from the municipality\'s MyDoc WIN system, linked to the elevator record, validated by CMA staff and searchable by location, status, owner or date.',
   },
   {
     title: 'Inspection Scheduling and Sharing',
     description:
-      'Automatic generation of the request list for the inspection company, with a shared portal or export where the company confirms dates, assigns technicians and uploads reports.',
+      'The inspection company sees the requests assigned to it, schedules and reschedules dates, assigns technicians and submits results and reports in the platform.',
   },
   {
     title: 'Inspection Periodicity and Notices',
     description:
-      'Due-date calculation per elevator, reminders, automatic generation of the official notice (ofício) when an inspection is due or overdue, and a prompt for the fee payment.',
+      'Due dates calculated per elevator, with an automatic reminder to the owner and the maintenance company 60 days before each deadline, and alerts for elevators that are not yet registered.',
   },
   {
     title: 'Non-Conformity Management',
     description:
-      'Workflow for failed inspections (re-inspection deadline, interdiction notice) and for on-site complaints reported at the elevator, linked to the elevator record.',
+      'Workflow for failed inspections, with re-inspection deadlines and interdiction notices, and complaints logged by the maintenance company in the elevator\'s history.',
   },
   {
     title: 'Dashboard and Performance Indicators',
@@ -372,7 +371,7 @@ export interface MilestoneSection {
 }
 
 export interface Milestone {
-  id: 'm1' | 'm2' | 'm3' | 'm4'
+  id: string
   /** Short code, e.g. "M1". */
   code: string
   /** Full label, e.g. "Milestone 1". */
@@ -1089,6 +1088,54 @@ export const allMilestones: Milestone[] = [
       { title: 'Overview', body: ['[M4 CONTENT]'] },
       { title: 'Results', body: ['[M4 RESULTS]'] },
     ],
+  },
+  {
+    id: 'm5',
+    code: 'M5',
+    label: 'Milestone 5',
+    name: '[M5 NAME]',
+    phase: 'Transition',
+    summary: '[SUMMARY]',
+    date: '[DATE]',
+    canvaEmbedUrl: '[CANVA EMBED URL]',
+    sections: [],
+    hidden: true,
+  },
+  {
+    id: 'm6',
+    code: 'M6',
+    label: 'Milestone 6',
+    name: '[M6 NAME]',
+    phase: 'Transition',
+    summary: '[SUMMARY]',
+    date: '[DATE]',
+    canvaEmbedUrl: '[CANVA EMBED URL]',
+    sections: [],
+    hidden: true,
+  },
+  {
+    id: 'm7',
+    code: 'M7',
+    label: 'Milestone 7',
+    name: '[M7 NAME]',
+    phase: 'Transition',
+    summary: '[SUMMARY]',
+    date: '[DATE]',
+    canvaEmbedUrl: '[CANVA EMBED URL]',
+    sections: [],
+    hidden: true,
+  },
+  {
+    id: 'm8',
+    code: 'M8',
+    label: 'Milestone 8',
+    name: '[M8 NAME]',
+    phase: 'Transition',
+    summary: '[SUMMARY]',
+    date: '[DATE]',
+    canvaEmbedUrl: '[CANVA EMBED URL]',
+    sections: [],
+    hidden: true,
   },
 ]
 

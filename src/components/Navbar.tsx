@@ -1,7 +1,8 @@
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { allMilestones, resources } from '../data/site'
+import { allMilestones, isPlaceholder, resources } from '../data/site'
+import { TBA } from '../lib/street'
 import { useTheme } from '../lib/theme'
 import { resourceIcons } from './BrandIcons'
 import { Logo } from './Logo'
@@ -128,7 +129,7 @@ function MilestonesDropdown() {
                 {m.hidden ? (
                   <span className="flex items-baseline gap-3 px-4 py-2.5 text-sm text-slate-400 dark:text-offwhite/40">
                     <span className="font-semibold">{m.code}</span>
-                    {m.name}
+                    {isPlaceholder(m.name) ? TBA : m.name}
                     <span className="ml-auto self-center rounded-full bg-accent/20 px-2 py-0.5 text-[11px] font-semibold text-petrol/70 dark:text-accent/80">
                       Soon
                     </span>
@@ -143,7 +144,7 @@ function MilestonesDropdown() {
                     }
                   >
                     <span className="font-semibold text-petrol dark:text-accent">{m.code}</span>
-                    {m.name}
+                    {isPlaceholder(m.name) ? TBA : m.name}
                   </NavLink>
                 )}
               </li>
@@ -239,14 +240,14 @@ export function Navbar() {
             {allMilestones.map((m) =>
               m.hidden ? (
                 <span key={m.id} className={`${linkBase} text-slate-400 dark:text-offwhite/40`}>
-                  <span className="font-semibold">{m.code}</span> · {m.name}
+                  <span className="font-semibold">{m.code}</span> · {isPlaceholder(m.name) ? TBA : m.name}
                   <span className="ml-2 rounded-full bg-accent/20 px-2 py-0.5 text-[11px] font-semibold text-petrol/70 dark:text-accent/80">
                     Soon
                   </span>
                 </span>
               ) : (
                 <NavLink key={m.id} to={`/milestones/${m.id}`} className={navClass}>
-                  <span className="font-semibold">{m.code}</span> · {m.name}
+                  <span className="font-semibold">{m.code}</span> · {isPlaceholder(m.name) ? TBA : m.name}
                 </NavLink>
               ),
             )}

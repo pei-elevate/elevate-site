@@ -20,9 +20,8 @@ export function Section({ id, title, eyebrow, intro, children, className = '' }:
             </p>
           )}
           {title && (
-            <h2 className="text-3xl font-semibold text-petrol sm:text-4xl dark:text-offwhite">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-petrol sm:text-4xl dark:text-offwhite">
               {title}
-              <span aria-hidden="true" className="mt-3 block h-1 w-12 rounded-full bg-accent" />
             </h2>
           )}
           {intro && <div className="mt-4 text-slate-600 dark:text-slate-300">{intro}</div>}
@@ -37,8 +36,9 @@ export function PageHeader({ title, intro }: { title: string; intro?: ReactNode 
   return (
     <div className="border-b border-slate-200 bg-white dark:border-deep-line dark:bg-deep-card/40">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <h1 className="text-4xl font-semibold text-petrol sm:text-5xl dark:text-offwhite">{title}</h1>
-        <span aria-hidden="true" className="mt-4 block h-1 w-14 rounded-full bg-accent" />
+        <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-petrol sm:text-6xl dark:text-offwhite">
+          {title}
+        </h1>
         {intro && <div className="mt-5 max-w-4xl text-lg text-slate-600 dark:text-slate-300">{intro}</div>}
       </div>
     </div>

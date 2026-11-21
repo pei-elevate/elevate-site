@@ -145,10 +145,7 @@ function SubsectionBlock({ subsection }: { subsection: MilestoneSubsection }) {
 function SectionBlock({ section }: { section: MilestoneSection }) {
   return (
     <section className="border-t border-slate-200 pt-10 dark:border-deep-line">
-      <h2 className="text-2xl font-semibold text-petrol dark:text-offwhite">
-        {section.title}
-        <span aria-hidden="true" className="mt-2 block h-1 w-10 rounded-full bg-accent" />
-      </h2>
+      <h2 className="font-display text-2xl font-bold text-petrol dark:text-offwhite">{section.title}</h2>
       <div className="mt-5 space-y-4 text-[16px] leading-relaxed text-slate-700 dark:text-slate-300">
         {section.body?.map((p) => (
           <p key={p}>{p}</p>

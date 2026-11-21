@@ -1,70 +1,37 @@
-import { ArrowDown } from 'lucide-react'
-import { useRef, type CSSProperties } from 'react'
-import { FeatureCard } from '../components/Cards'
-import { ElevatorIllustration } from '../components/Elevator'
+import type { CSSProperties } from 'react'
+import { FeatureFloors } from '../components/FeatureFloors'
 import { Section } from '../components/Section'
+import { Skyline } from '../components/Skyline'
 import { features, hero } from '../data/site'
-import { useReveal } from '../lib/reveal'
 
 export function Home() {
-  const featuresRef = useReveal<HTMLUListElement>()
-  const heroRef = useRef<HTMLElement>(null)
-  const scrollToFeatures = () => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })
-
   return (
     <>
-      {/* Hero: on large screens it is pinned while the extra height scrolls, riding the elevator down. */}
-      <section ref={heroRef} className="border-b border-slate-200 bg-white lg:motion-safe:h-[250vh] dark:border-deep-line dark:bg-deep">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:sticky lg:top-20 lg:h-[calc(100svh-5rem)] lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:py-10">
-          <div>
-            <h1 className="hero-rise text-[44px] leading-[1.02] font-bold tracking-[-0.03em] text-petrol sm:text-6xl lg:text-[64px] xl:text-[76px] dark:text-offwhite">
-              <span className="block sm:whitespace-nowrap">
-                {hero.line1.text} <span className="hero-strike text-petrol/60 dark:text-offwhite/50">{hero.line1.struck}</span>
-              </span>
-              <span className="block sm:whitespace-nowrap">
-                {hero.line2.text} <span className="hero-mark">{hero.line2.highlight}</span>
-              </span>
-            </h1>
-            <p
-              className="hero-rise mt-6 max-w-xl text-xl leading-relaxed text-slate-600 dark:text-slate-300"
-              style={{ '--hero-delay': '120ms' } as CSSProperties}
-            >
-              {hero.subtitle}
-            </p>
-            <div className="hero-rise mt-9" style={{ '--hero-delay': '200ms' } as CSSProperties}>
-              <button
-                type="button"
-                onClick={scrollToFeatures}
-                className="inline-flex items-center gap-2 rounded-full bg-petrol px-7 py-3 font-semibold text-white transition-colors hover:bg-petrol-600 dark:bg-accent dark:text-petrol dark:hover:bg-accent/90"
-              >
-                {hero.cta}
-                <ArrowDown size={18} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          <div className="hero-rise mx-auto flex h-[22rem] w-full max-w-sm justify-center lg:h-[calc((100svh-10rem)*0.65)] lg:max-w-none lg:-translate-y-12" style={{ '--hero-delay': '200ms' } as CSSProperties}>
-            <ElevatorIllustration trackRef={heroRef} />
-          </div>
+      {/* Hero: one screen. Headline up top, the Aveiro skyline along the bottom edge. */}
+      <section className="relative flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden border-b border-slate-200 bg-sky-light dark:border-deep-line dark:bg-[radial-gradient(120%_80%_at_70%_100%,#134f60_0%,#092e40_55%,#061f2b_100%)]">
+        <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:pt-16">
+          <h1 className="hero-rise font-display text-[44px] leading-[1.02] font-bold tracking-[-0.03em] text-petrol sm:text-6xl lg:text-[64px] xl:text-[76px] dark:text-offwhite">
+            <span className="block sm:whitespace-nowrap">
+              {hero.line1.text} <span className="hero-strike text-petrol/60 dark:text-offwhite/50">{hero.line1.struck}</span>
+            </span>
+            <span className="block sm:whitespace-nowrap">
+              {hero.line2.text} <span className="hero-mark">{hero.line2.highlight}</span>
+            </span>
+          </h1>
+          <p
+            className="hero-rise mt-6 max-w-xl text-xl leading-relaxed text-slate-700 dark:text-slate-300"
+            style={{ '--hero-delay': '120ms' } as CSSProperties}
+          >
+            {hero.subtitle}
+          </p>
         </div>
+
+        <Skyline className="mt-auto h-44 sm:h-60 lg:h-auto" />
       </section>
 
       {/* Features */}
-      <Section id="features" eyebrow="What it does" title="Features" className="overflow-x-clip">
-        <ul ref={featuresRef} className="grid gap-4 sm:grid-cols-2">
-          {features.map((f, i) => (
-            <li
-              key={f.title}
-              className="reveal"
-              // Left column slides in from the left, right column from the right; rows cascade.
-              style={
-                { '--reveal-x': i % 2 ? '40px' : '-40px', '--reveal-delay': `${Math.floor(i / 2) * 100 + (i % 2) * 120}ms` } as CSSProperties
-              }
-            >
-              <FeatureCard feature={f} />
-            </li>
-          ))}
-        </ul>
+      <Section id="features" eyebrow="What it does" title="Features">
+        <FeatureFloors features={features} />
       </Section>
     </>
   )

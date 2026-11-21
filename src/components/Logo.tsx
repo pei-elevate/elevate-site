@@ -11,5 +11,5 @@ interface LogoProps {
 export function Logo({ className = 'w-32' }: LogoProps) {
   const { theme } = useTheme()
   const src = theme === 'dark' ? './logos/logo-dark.webp' : './logos/logo-light.webp'
-  return <img src={src} alt="elevate" className={`block h-auto ${className}`} decoding="async" />
+  return <img src={src} alt="elevate" width={399} height={137} className={`block h-auto ${className}`} decoding="async" />
 }

@@ -5,6 +5,7 @@
 
 @theme {
   --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
 
   --color-petrol: #0f4c5c;
   --color-petrol-600: #0b3d4a;
@@ -13,6 +14,8 @@
      .dark rule below swaps it for a light tint of the same hue. */
   --color-secondary: #092e40;
   --color-offwhite: #f7f9f9;
+  --color-sky-light: #e6f0f2;
+  --color-sky-night: #061f2b;
 
   /* Dark mode surfaces, derived from petrol (base matches logo_dark.png background) */
   --color-deep: #092e40;
@@ -21,12 +24,23 @@
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
 .dark {
   --color-secondary: #9db7c6;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 body {
@@ -67,15 +81,33 @@ body {
   transform-origin: left center;
 }
 
-/* The result turns yellow; it animates from the headline colour of each theme. */
+/* Light: yellow on the pale sky has no contrast, so the result keeps the headline
+   colour and gets a yellow marker bar. Dark: the text itself turns yellow. */
 .hero-mark {
-  --hero-mark-from: var(--color-petrol);
-  color: var(--color-accent);
+  position: relative;
+  color: var(--color-petrol);
   white-space: nowrap;
+}
+
+.hero-mark::after {
+  content: '';
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.02em;
+  height: 0.14em;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  transform-origin: left center;
 }
 
 .dark .hero-mark {
   --hero-mark-from: var(--color-offwhite);
+  color: var(--color-accent);
+}
+
+.dark .hero-mark::after {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -88,7 +120,11 @@ body {
     animation: hero-draw 0.5s ease-out 0.8s both;
   }
 
-  .hero-mark {
+  .hero-mark::after {
+    animation: hero-draw 0.5s ease-out 1.3s both;
+  }
+
+  .dark .hero-mark {
     animation: hero-color 0.5s ease-out 1.3s both;
   }
 }
@@ -142,80 +178,35 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Scroll reveal: elements with .reveal slide in when they enter the viewport
-   (see src/lib/reveal.ts). Skipped with reduced motion.
+   Skyline: shafts rise from the ground one after another, then each building gets its roof check. The milestone street reuses both.
+   Final state is the default; animations only run without reduced motion.
    --------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translate(var(--reveal-x, 0), 24px);
-    transition:
-      opacity 0.6s ease-out,
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: var(--reveal-delay, 0ms);
+  /* Duration must match SHAFT_RISE_MS in lib/skyline.ts. Delays are set inline per building. */
+  .shaft-rise {
+    animation: shaft-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
+  .hero-check {
+    animation: check-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
 
-/* Table rows cascading in (Minutes table). Skipped with reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .row-enter {
-    animation: row-enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--row-delay, 0ms);
+.shaft-rise {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+@keyframes shaft-rise {
+  from {
+    transform: scaleY(0);
   }
 }
 
-@keyframes row-enter {
+@keyframes check-pop {
   from {
     opacity: 0;
-    transform: translateX(-16px);
-  }
-}
-
-/* Table rows revealed on scroll (Calendar). The cells move rather than the row,
-   so cells spanning several rows animate with the first one. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-row > * {
-    opacity: 0;
-    transform: translateX(-16px);
-    transition:
-      opacity 0.45s ease-out,
-      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .reveal-row.is-visible > * {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Cards rising into place one after another (Team page). Skipped with reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .card-rise {
-    animation: card-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--card-delay, 0ms);
-  }
-}
-
-@keyframes card-rise {
-  from {
-    opacity: 0;
-    transform: translateY(32px) scale(0.96);
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Home hero elevator: the ride follows the scroll (from JS); the doors slide.
-   --------------------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .elevator-door {
-    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    transform: translateY(4px);
   }
 }

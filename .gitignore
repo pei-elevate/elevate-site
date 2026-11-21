@@ -10,3 +10,8 @@ dist-ssr/
 
 # Operating system files
 .DS_Store
+
+# Brainstorm mockups and local tooling
+.superpowers/
+.claude/
+shots/
