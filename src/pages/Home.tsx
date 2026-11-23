@@ -26,7 +26,7 @@ export function Home() {
           </p>
         </div>
 
-        <Skyline className="mt-auto h-[46svh] min-h-60 sm:h-60 sm:min-h-0 lg:h-auto" />
+        <Skyline className="mt-auto h-[54svh] min-h-60 sm:h-60 sm:min-h-0 lg:h-auto" />
       </section>
 
       {/* Features */}
