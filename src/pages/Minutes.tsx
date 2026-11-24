@@ -161,6 +161,24 @@ export function MinuteDetail() {
           <Markdown remarkPlugins={[remarkGfm]}>{minute.body}</Markdown>
         </article>
 
+        {minute.presentation && (
+          <section aria-labelledby="minute-presentation" className="mt-12 max-w-3xl">
+            <h2 id="minute-presentation" className="font-display text-2xl font-bold text-petrol dark:text-offwhite">
+              Presentation
+            </h2>
+            <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-deep-line dark:bg-deep-card">
+              <iframe
+                src={minute.presentation}
+                title={`Meeting ${pad(minute.number)} presentation`}
+                loading="lazy"
+                allow="fullscreen"
+                allowFullScreen
+                className="absolute inset-0 size-full border-0"
+              />
+            </div>
+          </section>
+        )}
+
         {(older || newer) && (
           <nav aria-label="Meetings" className="mt-16 flex max-w-3xl justify-between gap-4 border-t border-slate-200 pt-8 dark:border-deep-line">
             {older ? (

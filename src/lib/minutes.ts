@@ -14,6 +14,8 @@ export interface Minute {
   duration: string
   /** Path to the PDF in public/, e.g. "minutes/ata-01.pdf". */
   pdf: string
+  /** Optional Canva embed URL (Share → More → Embed → copy the src) shown below the minute. */
+  presentation: string
   body: string
 }
 
@@ -56,6 +58,7 @@ export const minutes: Minute[] = Object.entries(files)
       time: data.time ?? '',
       duration: data.duration ?? '',
       pdf: data.pdf ?? '',
+      presentation: data.presentation ?? '',
       body,
     }
   })
