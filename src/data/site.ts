@@ -44,7 +44,7 @@ export const hero = {
 
 export const links = {
   github: 'https://github.com/pei-elevate',
-  jira: 'https://peielevate.atlassian.net/jira/software/projects/SCRUM/boards/1',
+  jira: 'https://peielevate.atlassian.net/jira/software/projects/ELEV/boards/1?filter=&groupBy=none',
   proposalPdf: './docs/elevate-proposal.pdf',
 }
 
@@ -156,7 +156,7 @@ export const advisors: Person[] = [
     name: 'Daniel Ferreira',
     role: 'Advisor',
     photo: '[PHOTO]',
-    profile: 'https://www.ua.pt/pt/p/80653922',
+    profile: 'https://www.linkedin.com/in/dferrero17/',
     email: 'danielmartinsferreira@ua.pt',
   },
 ]
@@ -289,6 +289,8 @@ export const schedule: ScheduleRow[] = [
       'Manage Failed Inspection (Rodrigo)',
       '60-Day Deadline Reminder & Email Notifications (Simão)',
       'Search and Filter Elevators and Inspections (Gonçalo)',
+      'Improve Code Analysis and QA Coverage (Martim)',
+      'UI Polish: Confirmation & Error Modals, Pagination Review and Card Redesign (Claudino)',
     ],
   },
   {
