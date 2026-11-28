@@ -288,6 +288,7 @@ export const schedule: ScheduleRow[] = [
     tasks: [
       'Manage Failed Inspection (Rodrigo)',
       '60-Day Deadline Reminder & Email Notifications (Simão)',
+      'UI Motion Polish: Button, Dialog, Sidebar, Table and Page Transitions (Simão)',
       'Search and Filter Elevators and Inspections (Gonçalo)',
       'Improve Code Analysis and QA Coverage (Martim)',
       'UI Polish: Confirmation & Error Modals, Pagination Review and Card Redesign (Claudino)',
