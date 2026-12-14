@@ -3,8 +3,10 @@ import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { allMilestones, isPlaceholder, resources } from '../data/site'
 import { TBA } from '../lib/street'
+import { isChristmasSeason } from '../lib/season'
 import { useTheme } from '../lib/theme'
 import { resourceIcons } from './BrandIcons'
+import { FairyLights } from './Christmas'
 import { Logo } from './Logo'
 import { SmartLink } from './SmartLink'
 
@@ -180,6 +182,7 @@ export function Navbar() {
           : 'border-slate-200 bg-white dark:border-transparent dark:bg-deep'
       }`}
     >
+      {isChristmasSeason() && <FairyLights />}
       <nav aria-label="Main" className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link to="/" aria-label="elevate – home" className="shrink-0">
           <Logo

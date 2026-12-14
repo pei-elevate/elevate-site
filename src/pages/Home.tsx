@@ -1,15 +1,19 @@
 import type { CSSProperties } from 'react'
 import { FeatureFloors } from '../components/FeatureFloors'
+import { Snowfall } from '../components/Christmas'
 import { Section } from '../components/Section'
 import { Skyline } from '../components/Skyline'
 import { features, hero } from '../data/site'
+import { isChristmasSeason } from '../lib/season'
 
 export function Home() {
+  const christmas = isChristmasSeason()
   return (
     <>
       {/* Hero: one screen. Headline up top, the Aveiro skyline along the bottom edge. */}
       <section className="relative flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden border-b border-slate-200 bg-sky-light dark:border-deep-line dark:bg-[radial-gradient(120%_80%_at_70%_100%,#134f60_0%,#092e40_55%,#061f2b_100%)]">
-        <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:pt-16">
+        {christmas && <Snowfall />}
+        <div className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:pt-16">
           <h1 className="hero-rise font-display text-[44px] leading-[1.02] font-bold tracking-[-0.03em] text-petrol sm:text-6xl lg:text-[64px] xl:text-[76px] dark:text-offwhite">
             <span className="block sm:whitespace-nowrap">
               {hero.line1.text} <span className="hero-strike text-petrol/60 dark:text-offwhite/50">{hero.line1.struck}</span>
@@ -26,7 +30,7 @@ export function Home() {
           </p>
         </div>
 
-        <Skyline className="mt-auto h-[54svh] min-h-60 sm:h-60 sm:min-h-0 lg:h-auto" />
+        <Skyline snow={christmas} className="relative mt-auto h-[54svh] min-h-60 sm:h-60 sm:min-h-0 lg:h-auto" />
       </section>
 
       {/* Features */}

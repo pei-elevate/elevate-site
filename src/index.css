@@ -210,3 +210,43 @@ body {
     transform: translateY(4px);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Christmas season (src/lib/season.ts): falling snow and twinkling fairy lights.
+   Without motion the flakes are hidden and the lights stay lit.
+   --------------------------------------------------------------------------- */
+
+.snowflake {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snowflake {
+    display: block;
+    animation: snowfall linear infinite;
+  }
+
+  .fairy-light {
+    animation: twinkle 2.1s ease-in-out infinite;
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.8);
+  }
+  100% {
+    transform: translate(var(--snow-drift, 0), 105vh);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}

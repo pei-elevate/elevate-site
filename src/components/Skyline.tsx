@@ -10,13 +10,16 @@ import {
   windowGrid,
 } from '../lib/skyline'
 
-/** Hero skyline: every building has an amber elevator shaft rising to its top window row and a ✓ on its roof. */
-export function Skyline({ className }: { className?: string }) {
+/**
+ * Hero skyline: every building has an amber elevator shaft rising to its top window row and a ✓ on its roof.
+ * With `snow`, roofs and the ground get a layer of snow (Christmas season).
+ */
+export function Skyline({ className, snow = false }: { className?: string; snow?: boolean }) {
   const shapes = useMemo(
     () =>
       layoutSkyline(G).map((b, i) => {
         const top = shaftTop(b)
-        const check = checkPosition(b, G.checkSize)
+        const check = checkPosition(b, G.checkSize, snow ? 11 : undefined)
         const shaftDelay = i * SHAFT_STAGGER_MS
         return (
           <g key={i}>
@@ -37,6 +40,9 @@ export function Skyline({ className }: { className?: string }) {
                 className="fill-petrol/20 dark:fill-deep-line"
               />
             ))}
+            {snow && (
+              <rect x={b.x - 3} y={b.y - 5} width={b.w + 6} height={7} rx={3.5} className="fill-white dark:fill-offwhite" />
+            )}
             {/* The elevator: from the ground up to the top window row. */}
             <rect
               x={b.shaftX - SHAFT_WIDTH / 2}
@@ -59,7 +65,7 @@ export function Skyline({ className }: { className?: string }) {
           </g>
         )
       }),
-    [],
+    [snow],
   )
 
   return (
@@ -70,6 +76,7 @@ export function Skyline({ className }: { className?: string }) {
       className={['w-full', className].filter(Boolean).join(' ')}
     >
       <g>{shapes}</g>
+      {snow && <rect x={0} y={G.ground - 5} width={G.width} height={5} className="fill-white dark:fill-offwhite" />}
     </svg>
   )
 }
