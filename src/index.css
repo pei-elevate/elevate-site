@@ -258,21 +258,19 @@ body {
   }
 }
 
-/* Santa flies across the open sky now and then (about 10 s in the air, then a long pause), riding
-   waves as tall as the free space allows (--wave is set from JS). */
+/* Santa flies along his route (an offset-path set from JS) now and then: about 12 s in the air,
+   then a long pause. */
 .santa {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .santa {
-    display: flex;
-    transform: translateX(-360px);
-    animation: santa-fly 36s linear 2.5s infinite;
-  }
-
-  .santa-wave {
-    animation: santa-wave 3.4s ease-in-out infinite;
+    display: block;
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    offset-distance: 0%;
+    animation: santa-route 36s linear 2.5s infinite;
   }
 
   .santa-gallop {
@@ -280,32 +278,15 @@ body {
   }
 }
 
-@keyframes santa-fly {
+@keyframes santa-route {
   0% {
-    transform: translateX(-360px);
+    offset-distance: 0%;
   }
-  28% {
-    transform: translateX(calc(100vw + 40px));
+  33% {
+    offset-distance: 100%;
   }
   100% {
-    transform: translateX(calc(100vw + 40px));
-  }
-}
-
-/* Down and up in big waves, nose tilting with the dive and the climb. */
-@keyframes santa-wave {
-  0%,
-  100% {
-    transform: translateY(calc(var(--wave, 0px) * -1)) rotate(0deg);
-  }
-  25% {
-    transform: translateY(0) rotate(5deg);
-  }
-  50% {
-    transform: translateY(var(--wave, 0px)) rotate(0deg);
-  }
-  75% {
-    transform: translateY(0) rotate(-5deg);
+    offset-distance: 100%;
   }
 }
 

@@ -1,6 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
-import { SKYLINE_GEOMETRY as G } from '../lib/skyline'
-import { ROOF_SNOW_HEIGHT } from '../lib/snow'
+import { santaRoute } from '../lib/santaRoute'
 
 /** Deterministic pseudo-random value in [0, 1) for flake/light `i`, so renders stay stable. */
 const rand = (i: number, salt: number) => ((Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453) % 1 + 1) % 1
@@ -94,42 +93,74 @@ function Reindeer({ x, y = 0, rudolph = false }: { x: number; y?: number; rudolp
   )
 }
 
+/** Tight box around the glyphs of an element's text nodes (not the full width of its block children). */
+function textBox(el: Element) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  const range = document.createRange()
+  let box = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity }
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.textContent?.trim()) continue
+    range.selectNodeContents(node)
+    const r = range.getBoundingClientRect()
+    box = { left: Math.min(box.left, r.left), right: Math.max(box.right, r.right), top: Math.min(box.top, r.top), bottom: Math.max(box.bottom, r.bottom) }
+  }
+  return box
+}
+
 /**
- * Santa's sleigh and two reindeer flying across the open sky between the headline and the rooftops,
- * every half minute or so. It rides big waves sized to the free space, so it never touches the
- * headline or the buildings. Hidden for reduced motion (see `.santa` in index.css).
+ * Santa's sleigh and two reindeer flying along the route the team drew (see santaRoute): in high on
+ * the left, under the headline, a few waves above the rooftops, out high on the right. The route is
+ * rebuilt from the real positions of the text and the roofs whenever the hero resizes, and the
+ * sleigh stays home when there is no room. Hidden for reduced motion (see `.santa` in index.css).
  */
 export function SantaSleigh() {
   const ref = useRef<HTMLDivElement>(null)
 
-  // The sleigh may use the sky band plus the empty sky above the tallest roof (and its snow and ✓)
-  // inside the skyline drawn just below; the wave height is whatever room that leaves around it.
   useEffect(() => {
     const el = ref.current
-    const band = el?.parentElement
+    const hero = el?.parentElement
     const art = el?.firstElementChild as SVGSVGElement | null
-    const skyline = band?.nextElementSibling as SVGSVGElement | null
-    if (!el || !band || !art) return
-    const freeSky = (G.ground - G.maxHeight - ROOF_SNOW_HEIGHT - 5 - G.checkSize) / G.ground
+    if (!el || !hero || !art) return
     const update = () => {
-      const extra = Math.max(0, (skyline?.clientHeight ?? 0) * freeSky - 8)
-      el.style.bottom = `${-extra}px`
-      const tilt = (art.clientWidth / 2) * Math.sin((5 * Math.PI) / 180)
-      const room = (band.clientHeight + extra - art.clientHeight) / 2 - tilt - 4
-      el.style.setProperty('--wave', `${Math.max(0, Math.round(room))}px`)
-      // On screens too short for the sleigh to pass without touching anything, it stays home.
-      el.style.visibility = room < 0 ? 'hidden' : ''
+      const origin = hero.getBoundingClientRect()
+      const h1 = hero.querySelector('h1')
+      const p = hero.querySelector('p')
+      const skyline = hero.querySelector(':scope > svg')
+      if (!h1 || !p || !skyline) return
+      const a = textBox(h1)
+      const b = textBox(p)
+      const visible = [...skyline.querySelectorAll('path, text')]
+        .map((n) => n.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.right > origin.left && r.left < origin.right)
+      const roofTop = Math.min(...visible.map((r) => r.top)) - origin.top
+      const route = santaRoute({
+        width: origin.width,
+        text: {
+          left: Math.min(a.left, b.left) - origin.left,
+          right: Math.max(a.right, b.right) - origin.left,
+          top: a.top - origin.top,
+          bottom: b.bottom - origin.top,
+        },
+        roofTop,
+        sleigh: { w: art.clientWidth, h: art.clientHeight },
+      })
+      el.style.offsetPath = `path('${route.d}')`
+      el.style.visibility = route.ok ? '' : 'hidden'
     }
     const observer = new ResizeObserver(update)
-    observer.observe(band)
-    if (skyline) observer.observe(skyline)
+    observer.observe(hero)
+    // Fonts and the hero's entrance animation shift the text a little after the first paint.
+    const late = window.setTimeout(update, 1200)
     update()
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(late)
+    }
   }, [])
 
   return (
-    <div ref={ref} aria-hidden="true" className="santa pointer-events-none absolute top-0 bottom-0 left-0 flex items-center">
-      <svg viewBox="0 0 340 100" className="santa-wave w-[220px] sm:w-[300px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.25)]">
+    <div ref={ref} aria-hidden="true" className="santa pointer-events-none absolute top-0 left-0">
+      <svg viewBox="0 0 340 100" className="block w-[220px] sm:w-[300px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.25)]">
         <defs>
           <linearGradient id="sleigh-red" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#e8493d" />
