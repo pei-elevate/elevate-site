@@ -117,6 +117,8 @@ export function SantaSleigh() {
       const tilt = (art.clientWidth / 2) * Math.sin((5 * Math.PI) / 180)
       const room = (band.clientHeight + extra - art.clientHeight) / 2 - tilt - 4
       el.style.setProperty('--wave', `${Math.max(0, Math.round(room))}px`)
+      // On screens too short for the sleigh to pass without touching anything, it stays home.
+      el.style.visibility = room < 0 ? 'hidden' : ''
     }
     const observer = new ResizeObserver(update)
     observer.observe(band)

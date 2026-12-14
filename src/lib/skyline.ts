@@ -31,11 +31,12 @@ export const WINDOW = { top: 10, w: 6, h: 8, gap: 4, pitchX: 14, pitchY: 18, sid
 
 /** Hero skyline geometry. All coordinates are SVG viewBox units, not pixels. */
 export const SKYLINE_GEOMETRY = {
-  width: 1200,
+  /** Wide enough that big screens see more buildings instead of bigger ones (the SVG has a fixed height). */
+  width: 2400,
   ground: 300,
   maxHeight: 220,
   checkSize: 18,
-  viewBox: '0 0 1200 300',
+  viewBox: '0 0 2400 300',
   preserveAspectRatio: 'xMidYMax slice',
 } as const
 

@@ -22,7 +22,8 @@ export function Skyline({ className, snow = false }: { className?: string; snow?
         const top = shaftTop(b)
         const windows = windowGrid(b)
         const check = checkPosition(b, G.checkSize, snow ? ROOF_SNOW_HEIGHT + 5 : undefined)
-        const shaftDelay = i * SHAFT_STAGGER_MS
+        // Shafts rise left to right across the part of the skyline wide screens show.
+        const shaftDelay = Math.round(Math.min(1, Math.max(0, (b.x - (G.width / 2 - 900)) / 1800)) * 14) * SHAFT_STAGGER_MS
         return (
           <g key={i}>
             <rect
