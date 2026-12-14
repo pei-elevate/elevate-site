@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { FeatureFloors } from '../components/FeatureFloors'
-import { Snowfall } from '../components/Christmas'
+import { SantaSleigh, Snowfall } from '../components/Christmas'
 import { Section } from '../components/Section'
 import { Skyline } from '../components/Skyline'
 import { features, hero } from '../data/site'
@@ -30,7 +30,10 @@ export function Home() {
           </p>
         </div>
 
-        <Skyline snow={christmas} className="relative mt-auto h-[54svh] min-h-60 sm:h-60 sm:min-h-0 lg:h-auto" />
+        {/* Open sky between the headline and the rooftops; Santa flies through it in season. */}
+        <div className="relative min-h-28 flex-1 sm:min-h-40">{christmas && <SantaSleigh />}</div>
+
+        <Skyline snow={christmas} className="relative h-[42svh] min-h-56 sm:h-60 sm:min-h-0 lg:h-auto" />
       </section>
 
       {/* Features */}

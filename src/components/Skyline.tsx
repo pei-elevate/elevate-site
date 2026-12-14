@@ -9,6 +9,7 @@ import {
   SKYLINE_GEOMETRY as G,
   windowGrid,
 } from '../lib/skyline'
+import { groundSnowPath, ROOF_SNOW_HEIGHT, roofSnowPath, snowyWindows } from '../lib/snow'
 
 /**
  * Hero skyline: every building has an amber elevator shaft rising to its top window row and a ✓ on its roof.
@@ -19,7 +20,8 @@ export function Skyline({ className, snow = false }: { className?: string; snow?
     () =>
       layoutSkyline(G).map((b, i) => {
         const top = shaftTop(b)
-        const check = checkPosition(b, G.checkSize, snow ? 11 : undefined)
+        const windows = windowGrid(b)
+        const check = checkPosition(b, G.checkSize, snow ? ROOF_SNOW_HEIGHT + 5 : undefined)
         const shaftDelay = i * SHAFT_STAGGER_MS
         return (
           <g key={i}>
@@ -30,7 +32,7 @@ export function Skyline({ className, snow = false }: { className?: string; snow?
               height={b.h}
               className="fill-petrol/15 stroke-petrol/30 dark:fill-deep-card dark:stroke-deep-line"
             />
-            {windowGrid(b).map((c) => (
+            {windows.map((c) => (
               <rect
                 key={`${c.x}-${c.y}`}
                 x={c.x}
@@ -41,7 +43,12 @@ export function Skyline({ className, snow = false }: { className?: string; snow?
               />
             ))}
             {snow && (
-              <rect x={b.x - 3} y={b.y - 5} width={b.w + 6} height={7} rx={3.5} className="fill-white dark:fill-offwhite" />
+              <>
+                {snowyWindows(windows, i).map((c) => (
+                  <rect key={`s${c.x}-${c.y}`} x={c.x} y={c.y} width={c.w} height={c.h} rx={1.5} className="fill-white dark:fill-offwhite" />
+                ))}
+                <path d={roofSnowPath(b, i)} className="fill-white stroke-petrol/15 dark:fill-offwhite dark:stroke-transparent" strokeWidth={0.8} />
+              </>
             )}
             {/* The elevator: from the ground up to the top window row. */}
             <rect
@@ -76,7 +83,7 @@ export function Skyline({ className, snow = false }: { className?: string; snow?
       className={['w-full', className].filter(Boolean).join(' ')}
     >
       <g>{shapes}</g>
-      {snow && <rect x={0} y={G.ground - 5} width={G.width} height={5} className="fill-white dark:fill-offwhite" />}
+      {snow && <path d={groundSnowPath(G.width, G.ground)} className="fill-white dark:fill-offwhite" />}
     </svg>
   )
 }

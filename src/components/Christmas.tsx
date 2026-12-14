@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
+import { SKYLINE_GEOMETRY as G } from '../lib/skyline'
+import { ROOF_SNOW_HEIGHT } from '../lib/snow'
 
 /** Deterministic pseudo-random value in [0, 1) for flake/light `i`, so renders stay stable. */
 const rand = (i: number, salt: number) => ((Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453) % 1 + 1) % 1
@@ -65,6 +67,106 @@ export function FairyLights() {
           </svg>
         )
       })}
+    </div>
+  )
+}
+
+/** A reindeer in mid-gallop, facing right, in a 100×75 box. The lead one gets Rudolph's glowing nose. */
+function Reindeer({ x, y = 0, rudolph = false }: { x: number; y?: number; rudolph?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g className="santa-gallop">
+        {/* Legs: front pair reaching forward, back pair kicking back */}
+        <path d="M62 54 L76 62 L82 59 M57 57 L66 71 M20 55 L7 63 L3 60 M26 57 L19 71" fill="none" stroke="#6b4527" strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M8 47 L1 42" stroke="#9a6a43" strokeWidth={4} strokeLinecap="round" />
+        <path d="M9 50 C9 40 22 36 40 37 C57 38 67 40 71 46 C73 53 64 59 47 60 C29 61 11 58 9 50 Z" fill="#9a6a43" />
+        <path d="M22 56 C34 60 52 59 63 53" fill="none" stroke="#c99b6d" strokeWidth={3} strokeLinecap="round" />
+        <path d="M60 43 C65 34 70 26 74 19 L84 22 C80 30 75 38 71 47 Z" fill="#9a6a43" />
+        <ellipse cx={85} cy={20} rx={10} ry={6.5} transform="rotate(-12 85 20)" fill="#9a6a43" />
+        <path d="M79 15 L73 9 L81 12 Z" fill="#7d5233" />
+        <path d="M80 13 C78 6 75 2 70 0 M76.5 7 L70.5 5.5 M85 12 C87 5 91 2 96 0 M88 6.5 L94 7" fill="none" stroke="#6b4527" strokeWidth={2.2} strokeLinecap="round" />
+        <circle cx={87} cy={18} r={1.4} fill="#2b1d14" />
+        <circle cx={95} cy={22} r={rudolph ? 3.2 : 2.4} fill={rudolph ? '#ff3b30' : '#3b2416'} style={rudolph ? { filter: 'drop-shadow(0 0 4px #ff3b30)' } : undefined} />
+        <path d="M61 42 Q66 47 71 44" fill="none" stroke="#c9a227" strokeWidth={3} />
+        <circle cx={66} cy={48} r={2.6} fill="#f2c14e" />
+      </g>
+    </g>
+  )
+}
+
+/**
+ * Santa's sleigh and two reindeer flying across the open sky between the headline and the rooftops,
+ * every half minute or so. It rides big waves sized to the free space, so it never touches the
+ * headline or the buildings. Hidden for reduced motion (see `.santa` in index.css).
+ */
+export function SantaSleigh() {
+  const ref = useRef<HTMLDivElement>(null)
+
+  // The sleigh may use the sky band plus the empty sky above the tallest roof (and its snow and ✓)
+  // inside the skyline drawn just below; the wave height is whatever room that leaves around it.
+  useEffect(() => {
+    const el = ref.current
+    const band = el?.parentElement
+    const art = el?.firstElementChild as SVGSVGElement | null
+    const skyline = band?.nextElementSibling as SVGSVGElement | null
+    if (!el || !band || !art) return
+    const freeSky = (G.ground - G.maxHeight - ROOF_SNOW_HEIGHT - 5 - G.checkSize) / G.ground
+    const update = () => {
+      const extra = Math.max(0, (skyline?.clientHeight ?? 0) * freeSky - 8)
+      el.style.bottom = `${-extra}px`
+      const tilt = (art.clientWidth / 2) * Math.sin((5 * Math.PI) / 180)
+      const room = (band.clientHeight + extra - art.clientHeight) / 2 - tilt - 4
+      el.style.setProperty('--wave', `${Math.max(0, Math.round(room))}px`)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(band)
+    if (skyline) observer.observe(skyline)
+    update()
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} aria-hidden="true" className="santa pointer-events-none absolute top-0 bottom-0 left-0 flex items-center">
+      <svg viewBox="0 0 340 100" className="santa-wave w-[220px] sm:w-[300px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.25)]">
+        <defs>
+          <linearGradient id="sleigh-red" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#e8493d" />
+            <stop offset="1" stopColor="#a8241c" />
+          </linearGradient>
+        </defs>
+        {/* Reins */}
+        <path d="M106 60 C150 70 175 62 214 56 M180 63 C220 68 250 60 290 56" fill="none" stroke="#c9a227" strokeWidth={1.6} />
+        <Reindeer x={150} y={14} />
+        <Reindeer x={236} y={8} rudolph />
+        {/* Sack with presents */}
+        <path d="M20 46 C13 31 19 17 32 17 C44 17 50 30 46 46 Z" fill="#7a4e2d" />
+        <rect x={24} y={8} width={11} height={11} rx={1.5} fill="#3fbf7f" />
+        <path d="M29.5 8 L29.5 19 M24 13.5 L35 13.5" stroke="#f2c14e" strokeWidth={1.6} />
+        <rect x={35} y={12} width={10} height={8} rx={1.5} fill="#6cc4f5" />
+        <path d="M40 12 L40 20" stroke="#ffffff" strokeWidth={1.4} />
+        {/* Santa */}
+        <path d="M78 33 C86 27 91 19 93 12" fill="none" stroke="#d6342c" strokeWidth={7} strokeLinecap="round" />
+        <circle cx={94} cy={10} r={4.2} fill="#ffffff" />
+        <path d="M46 54 C44 37 52 27 64 27 C76 27 84 37 82 54 Z" fill="#d6342c" />
+        <rect x={46} y={45} width={36} height={5} fill="#2b1d14" />
+        <rect x={60} y={44.5} width={8} height={6} rx={1} fill="none" stroke="#f2c14e" strokeWidth={1.6} />
+        <circle cx={64} cy={19} r={9} fill="#f6d0b1" />
+        <circle cx={58.5} cy={21} r={2} fill="#f2a6a0" />
+        <circle cx={69.5} cy={21} r={2} fill="#f2a6a0" />
+        <circle cx={61} cy={17} r={1.1} fill="#2b1d14" />
+        <circle cx={67} cy={17} r={1.1} fill="#2b1d14" />
+        <path d="M54 20 C54 32 59 38 64 38 C69 38 74 32 74 20 C70 25 58 25 54 20 Z" fill="#ffffff" />
+        <path d="M58 23 Q64 27 70 23 Q64 25.5 58 23 Z" fill="#ffffff" stroke="#e6e6e6" strokeWidth={0.6} />
+        <path d="M54 14 C54 2 67 -2 77 4 C81 7 83 11 85 16 L80 17 C78 13 76 11 74 11 L74 14 Z" fill="#d6342c" />
+        <rect x={53} y={11} width={23} height={5.5} rx={2.75} fill="#ffffff" />
+        <circle cx={85.5} cy={16.5} r={3.6} fill="#ffffff" />
+        {/* Sleigh */}
+        <path d="M14 53 C12 45 20 41 30 43 L92 47 C104 48 110 55 108 65 L104 80 C102 85 98 87 92 87 L30 87 C20 87 14 79 14 71 Z" fill="url(#sleigh-red)" />
+        <path d="M18 61 C40 63 80 65 106 65" fill="none" stroke="#f2c14e" strokeWidth={2.6} />
+        <path d="M30 74 C36 68 44 68 48 74 C44 79 36 79 30 74 Z" fill="#f2c14e" opacity={0.85} />
+        <path d="M30 87 L25 94 M86 87 L90 94" stroke="#b8912a" strokeWidth={3} strokeLinecap="round" />
+        <path d="M6 94 L104 94 C117 94 121 83 113 77 C108 73 103 77 106 81" fill="none" stroke="#d4af37" strokeWidth={3.6} strokeLinecap="round" />
+      </svg>
     </div>
   )
 }
