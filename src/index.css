@@ -227,7 +227,7 @@ body {
   }
 
   .fairy-light {
-    animation: twinkle 2.1s ease-in-out infinite;
+    animation: twinkle 2.2s ease-in-out infinite;
   }
 }
 
@@ -246,7 +246,14 @@ body {
 }
 
 @keyframes twinkle {
-  50% {
-    opacity: 0.35;
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.45;
+  }
+  55% {
+    opacity: 0.6;
   }
 }

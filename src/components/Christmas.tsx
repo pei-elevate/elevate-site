@@ -37,24 +37,34 @@ export function Snowfall() {
   )
 }
 
-const LIGHT_COLORS = ['bg-accent', 'bg-[#e05a47]', 'bg-[#3fae7a]', 'bg-[#6cb4ee]']
+/** Bulb colours: warm amber (brand accent), red, green and icy blue. */
+const BULBS = ['#ffc857', '#ef5a4c', '#3fbf7f', '#6cc4f5']
+const SWAG = 64
+const SWAGS = 44
 
-/** A string of fairy lights hanging along the bottom edge of the navbar. */
+/**
+ * A string of glass bulbs hanging from a drooping wire under the navbar. Each swag is a small SVG
+ * so bulbs keep their shape at every width; bulbs glow in their own colour and twinkle out of step.
+ */
 export function FairyLights() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-2 h-4 overflow-hidden">
-      <svg className="absolute inset-x-0 top-0 h-3 w-full" preserveAspectRatio="none" viewBox="0 0 100 10">
-        <path d="M0 2 Q 5 8 10 2 T 20 2 T 30 2 T 40 2 T 50 2 T 60 2 T 70 2 T 80 2 T 90 2 T 100 2" className="fill-none stroke-petrol/40 dark:stroke-offwhite/30" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className="absolute inset-x-0 top-0 flex justify-around">
-        {Array.from({ length: 24 }, (_, i) => (
-          <span
-            key={i}
-            className={`fairy-light mt-1.5 block size-2 rounded-full ${LIGHT_COLORS[i % LIGHT_COLORS.length]} ${i % 2 ? 'hidden sm:block' : ''}`}
-            style={{ animationDelay: `${(i % 6) * 0.35}s` }}
-          />
-        ))}
-      </div>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full flex h-9 overflow-hidden">
+      {Array.from({ length: SWAGS }, (_, i) => {
+        const color = BULBS[i % BULBS.length]
+        return (
+          <svg key={i} width={SWAG * 1.25} height={35} viewBox={`0 0 ${SWAG} 28`} className="shrink-0">
+            <path d={`M0 1 Q${SWAG / 2} 13 ${SWAG} 1`} className="fill-none stroke-petrol/50 dark:stroke-slate-500" strokeWidth="1.2" />
+            <g className="fairy-light" style={{ animationDelay: `${(i * 0.37) % 2.2}s`, filter: `drop-shadow(0 0 4px ${color})` }}>
+              <rect x={SWAG / 2 - 2.5} y={6} width={5} height={4} rx={1} className="fill-slate-600 dark:fill-slate-400" />
+              <path
+                d={`M${SWAG / 2} 9.5 C${SWAG / 2 + 5} 12 ${SWAG / 2 + 5.5} 19 ${SWAG / 2} 24 C${SWAG / 2 - 5.5} 19 ${SWAG / 2 - 5} 12 ${SWAG / 2} 9.5 Z`}
+                fill={color}
+              />
+              <ellipse cx={SWAG / 2 - 1.6} cy={15} rx={1.1} ry={2.4} fill="white" opacity={0.55} />
+            </g>
+          </svg>
+        )
+      })}
     </div>
   )
 }
