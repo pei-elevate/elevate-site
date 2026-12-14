@@ -268,13 +268,157 @@ body {
   .santa {
     display: block;
     offset-anchor: center;
-    offset-rotate: 0deg;
+    offset-rotate: auto;
     offset-distance: 0%;
     animation: santa-route 36s linear 2.5s infinite;
   }
 
   .santa-gallop {
     animation: santa-gallop 0.45s ease-in-out infinite alternate;
+  }
+
+  /* Galloping legs swing from shoulder and hip; heads nod; tails flick; bells jingle. */
+  .santa-legs-front,
+  .santa-legs-back,
+  .santa-head,
+  .santa-tail,
+  .santa-bell,
+  .santa-arm,
+  .santa-body,
+  .santa-rock,
+  .santa-reins,
+  .santa-sparkle {
+    transform-box: fill-box;
+  }
+
+  .santa-legs-front {
+    transform-origin: 0% 0%;
+    animation: santa-legs 0.45s ease-in-out infinite alternate;
+  }
+
+  .santa-legs-back {
+    transform-origin: 100% 0%;
+    animation: santa-legs 0.45s ease-in-out infinite alternate-reverse;
+  }
+
+  .santa-head {
+    transform-origin: 0% 100%;
+    animation: santa-nod 0.45s ease-in-out infinite alternate;
+  }
+
+  .santa-tail {
+    transform-origin: 100% 100%;
+    animation: santa-nod 0.3s ease-in-out infinite alternate;
+  }
+
+  .santa-bell {
+    transform-origin: 50% 0%;
+    animation: santa-jingle 0.22s ease-in-out infinite alternate;
+  }
+
+  .santa-nose {
+    animation: santa-nose 0.9s ease-in-out infinite;
+  }
+
+  /* Santa waves at the page and bounces in his seat; the sleigh rocks and the reins sway. */
+  .santa-arm {
+    transform-origin: 0% 100%;
+    animation: santa-wave-arm 0.55s ease-in-out infinite alternate;
+  }
+
+  .santa-body {
+    transform-origin: 50% 100%;
+    animation: santa-bounce 0.45s ease-in-out infinite alternate;
+  }
+
+  .santa-rock {
+    transform-origin: 50% 100%;
+    animation: santa-rock 1.3s ease-in-out infinite alternate;
+  }
+
+  .santa-reins {
+    transform-origin: 0% 50%;
+    animation: santa-reins 0.45s ease-in-out infinite alternate;
+  }
+
+  .santa-sparkle {
+    transform-origin: 50% 50%;
+    animation: santa-sparkle 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes santa-legs {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes santa-nod {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes santa-jingle {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes santa-nose {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes santa-wave-arm {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes santa-bounce {
+  to {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes santa-rock {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes santa-reins {
+  to {
+    transform: translateY(2px) scaleY(1.04);
+  }
+}
+
+@keyframes santa-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
   }
 }
 
@@ -292,6 +436,6 @@ body {
 
 @keyframes santa-gallop {
   to {
-    transform: translateY(-2.5px);
+    transform: translateY(-4px);
   }
 }

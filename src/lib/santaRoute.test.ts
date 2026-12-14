@@ -1,48 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { santaRoute } from './santaRoute'
+import { routeTouches, santaRoute } from './santaRoute'
 
 const desktop = {
   width: 1904,
-  text: { left: 430, right: 995, top: 120, bottom: 350 },
-  roofTop: 640,
+  text: { left: 393, right: 948, top: 137, bottom: 387 },
+  roofTop: 616,
   sleigh: { w: 300, h: 88 },
 }
 
-/** Sample a route's cubic segments (same construction as santaRoute) and return the sleigh centre path. */
-function sample(points: { x: number; y: number }[]) {
-  const out: { x: number; y: number }[] = []
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1]
-    const b = points[i]
-    const k = (b.x - a.x) * 0.45
-    const c1 = { x: a.x + k, y: a.y }
-    const c2 = { x: b.x - k, y: b.y }
-    for (let t = 0; t <= 1; t += 0.02) {
-      const u = 1 - t
-      out.push({
-        x: u ** 3 * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t ** 3 * b.x,
-        y: u ** 3 * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t ** 3 * b.y,
-      })
-    }
-  }
-  return out
-}
-
-function touches(input: typeof desktop) {
-  const { points } = santaRoute(input)
-  const { w, h } = input.sleigh
-  return sample(points).some(({ x, y }) => {
-    const box = { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2 }
-    const hitsText = box.right > input.text.left && box.left < input.text.right && box.top < input.text.bottom && box.bottom > input.text.top
-    const hitsRoofs = box.bottom > input.roofTop
-    return hitsText || hitsRoofs
-  })
-}
+const phone = { width: 390, text: { left: 16, right: 374, top: 110, bottom: 374 }, roofTop: 632, sleigh: { w: 220, h: 65 } }
 
 describe('santaRoute', () => {
-  it('never touches the text or the roofs on a wide screen', () => {
-    expect(santaRoute(desktop).ok).toBe(true)
-    expect(touches(desktop)).toBe(false)
+  it('never touches the text or the roofs, even tilted to its heading, on a wide screen', () => {
+    const route = santaRoute(desktop)
+    expect(route.ok).toBe(true)
+    expect(routeTouches(route.points, desktop)).toBe(false)
   })
 
   it('starts high on the left and leaves high on the right when there is room', () => {
@@ -54,9 +26,18 @@ describe('santaRoute', () => {
   })
 
   it('stays in the free band on a phone, where the text spans the width', () => {
-    const phone = { width: 390, text: { left: 16, right: 374, top: 110, bottom: 300 }, roofTop: 560, sleigh: { w: 220, h: 65 } }
-    expect(santaRoute(phone).ok).toBe(true)
-    expect(touches(phone)).toBe(false)
+    const route = santaRoute(phone)
+    expect(route.ok).toBe(true)
+    expect(routeTouches(route.points, phone)).toBe(false)
+  })
+
+  it.each([
+    ['1440×820', { width: 1440, text: { left: 168, right: 723, top: 137, bottom: 391 }, roofTop: 588, sleigh: { w: 300, h: 88 } }],
+    ['1280×720', { width: 1280, text: { left: 88, right: 643, top: 120, bottom: 370 }, roofTop: 520, sleigh: { w: 300, h: 88 } }],
+  ])('fits a laptop screen (%s) without touching anything', (_, laptop) => {
+    const route = santaRoute(laptop)
+    expect(route.ok).toBe(true)
+    expect(routeTouches(route.points, laptop)).toBe(false)
   })
 
   it('reports no room when the band is too thin', () => {
