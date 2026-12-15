@@ -1092,7 +1092,7 @@ export const allMilestones: Milestone[] = [
     phase: 'Construction',
     summary: 'First working MVP: the full inspection cycle, from the building permit to the inspection report.',
     date: '15/12/2026',
-    canvaEmbedUrl: '[CANVA EMBED LINK M4]',
+    canvaEmbedUrl: 'https://www.canva.com/design/DAHdOfqrupo/rtB_0QVbsSRD1DqBkBmZvQ/view?embed',
     sections: [
       {
         title: 'Overview',
