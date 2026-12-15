@@ -340,6 +340,12 @@ export interface MilestoneImage {
   caption?: string
 }
 
+export interface MilestoneVideo {
+  src: string
+  title: string
+  caption?: string
+}
+
 export interface MilestoneSubsection {
   title: string
   body?: string[]
@@ -349,6 +355,7 @@ export interface MilestoneSubsection {
   image?: MilestoneImage
   images?: MilestoneImage[]
   pdf?: { src: string; label: string }
+  videos?: MilestoneVideo[]
 }
 
 export interface MilestoneSection {
@@ -1079,17 +1086,168 @@ export const allMilestones: Milestone[] = [
   },
   {
     id: 'm4',
-    hidden: true,
     code: 'M4',
     label: 'Milestone 4',
     name: 'MVP Showcase & Peer Review',
     phase: 'Construction',
-    summary: 'First working MVP, presented to the supervisors, followed by peer evaluation.',
+    summary: 'First working MVP: the full inspection cycle, from the building permit to the inspection report.',
     date: '15/12/2026',
     canvaEmbedUrl: '[CANVA EMBED LINK M4]',
     sections: [
-      { title: 'Overview', body: ['[M4 CONTENT]'] },
-      { title: 'Results', body: ['[M4 RESULTS]'] },
+      {
+        title: 'Overview',
+        body: [
+          'Elevate puts elevator registration, the inspection cycle and deadline notices in one system, so the CMA has every elevator in the municipality under control.',
+          'By law, the municipality must make sure every elevator is inspected periodically. It links the owners, who request the inspections, to an external company that carries them out. This milestone presents the first working MVP of that cycle.',
+        ],
+        pdf: {
+          src: './docs/Milestone4.pdf',
+          label: 'Download Milestone 4 presentation (PDF)',
+        },
+      },
+      {
+        title: 'Problems',
+        groups: [
+          {
+            title: 'Manual and slow process',
+            items: ['Around 2000 records in Excel, one sheet per year.', 'Requests are sent about 100 at a time, in a new Excel file.'],
+          },
+          {
+            title: 'Information loss and unknown elevators',
+            items: ['Data is spread across emails and files, so it gets lost.', 'Many buildings never request an inspection.'],
+          },
+          {
+            title: 'No deadline control',
+            items: ['Dates are filtered and reminder emails are sent by hand.'],
+          },
+          {
+            title: 'No complaint channel',
+            items: ['Complaints stay with the maintenance company. The CMA never sees them.'],
+          },
+        ],
+      },
+      {
+        title: 'Actors',
+        body: [
+          'After the meeting with the CMA we revised the actors. The CMA actor was split in two, Urban Planning Staff and Elevator Manager, and we added the Maintenance Company, which handles most of the process on behalf of the owner.',
+        ],
+        cards: [
+          { title: 'Elevator Owner' },
+          { title: 'CMA Urban Planning Staff' },
+          { title: 'CMA Elevator Manager' },
+          { title: 'Inspection Company' },
+          { title: 'Maintenance Company' },
+        ],
+      },
+      {
+        title: 'Inspection Cycle',
+        body: [
+          'With Elevate the whole cycle is in one system. Each lane is an actor and each box is a step that actor takes in the application.',
+        ],
+        items: [
+          'Urban Planning registers the building permit.',
+          'The maintenance company registers the elevator.',
+          'The CMA manager validates the registration.',
+          'The owner receives the inspection notice and requests the inspection through MyDoc.',
+          'The inspection company schedules the inspection, then submits the result and the report.',
+          'The owner, the maintenance company and the CMA manager follow the status of the request.',
+        ],
+        image: {
+          src: './images/m4/inspection-cycle.png',
+          alt: 'Inspection cycle swimlane diagram across Urban Planning, Maintenance Company, CMA Manager, Inspection Company and Elevator Owner',
+        },
+      },
+      {
+        title: 'Failed Inspection',
+        items: [
+          'The inspection company submits the failed result with a 30-day correction deadline.',
+          'The maintenance company fixes the problems and confirms the correction in Elevate.',
+          'The owner is notified and requests the re-inspection through MyDoc.',
+          'The re-inspection follows the normal cycle: it is scheduled, then the result and report are submitted.',
+          'Throughout, the CMA manager sees the state of every failed inspection and which ones are past the deadline.',
+        ],
+        image: {
+          src: './images/m4/failed-inspection.png',
+          alt: 'Failed inspection swimlane diagram: fail with 30-day deadline, confirm correction, request re-inspection',
+        },
+      },
+      {
+        title: 'System Architecture',
+        body: [
+          'A reverse proxy sits in front of the user interface and the Elevate backend, with access control on every request and owners logging in through Autenticação.gov.',
+          'The backend is split into controller, service and repository layers. A scheduling layer runs the inspection records sync, the daily notices and the retry of pending emails, and an integration layer, behind circuit breakers, talks to the email server and the CMA platform records.',
+        ],
+        image: {
+          src: './images/m4/architecture-layers.png',
+          alt: 'Layered architecture of Elevate: reverse proxy, access control, scheduling, controller, service, integration and repository layers, database, file storage and external systems',
+        },
+      },
+      {
+        title: 'MVP Demo',
+        body: [
+          'The demo follows the inspection cycle, one user story per actor. Each video is a recording of the MVP running that story.',
+        ],
+        subsections: [
+          {
+            title: 'Urban Planning',
+            items: [
+              'Log New Elevator Notice: As an Urban Planning officer, I want to log a new elevator notice from a building permit, so that the CMA knows the elevator exists before it is registered. (POST /api/permits: find or create the owner by NIF and save the permit.)',
+            ],
+            videos: [{ src: './videos/m4/01-register-permit.webm', title: 'Demo: log a new elevator notice' }],
+          },
+          {
+            title: 'Maintenance Company',
+            items: [
+              'Register Elevator: As a maintenance company, I want to register an elevator I maintain, with its technical data and owner, so that it enters the municipal registry. (POST /api/registrations: saved as pending approval.)',
+            ],
+            videos: [{ src: './videos/m4/02-register-elevator.webm', title: 'Demo: register an elevator' }],
+          },
+          {
+            title: 'CMA Manager',
+            items: [
+              'Review Elevator Registration: As a CMA elevator manager, I want to review a submitted registration and approve or reject it, so that only correct data enters the registry. (GET /api/registrations and /api/permits; POST /api/registrations/{id}/approve or /reject: link the permit and assign an internal reference, or save the rejection reason.)',
+            ],
+            videos: [{ src: './videos/m4/03-validate-registration.webm', title: 'Demo: review and approve a registration' }],
+          },
+          {
+            title: 'Inspection Company',
+            items: [
+              'View Assigned Inspections: As an inspection company, I want to see the requests assigned to my company and their status, so that I know which inspections I have to carry out. Only its own requests are shown, and this is checked on the server.',
+              'Schedule Inspections: As an inspection company, I want to set a date and time for a pending request, so that everyone involved knows when the inspection will take place. (POST /api/inspections/requests/{id}/schedule.)',
+              'Submit Inspection Results and Reports: As an inspection company, I want to submit the result of an inspection and upload its report, so that the elevator’s status and certificate are updated. (POST /api/inspections/requests/{id}/result: save the inspection and store the PDF report.)',
+            ],
+            videos: [
+              { src: './videos/m4/04-view-assigned-inspections.webm', title: 'Demo: view assigned inspections' },
+              { src: './videos/m4/05-schedule-inspection.webm', title: 'Demo: schedule an inspection' },
+              { src: './videos/m4/06-submit-result.webm', title: 'Demo: submit the result and report' },
+            ],
+          },
+          {
+            title: 'Elevator Owner',
+            items: [
+              'Receive Inspection Notice: A daily job finds certificates expiring in 60 or 30 days, saves a notice and a pending email, and sends it.',
+              'Track Inspection Requests: Requests received through MyDoc are synced from the CMA records, and a request is created and assigned to the inspection company.',
+              'Check Request / Inspection Status: As an owner, maintenance company or CMA manager, I want to follow the status of a request (date, result and report), so that I know where the inspection stands without asking anyone. (GET /api/inspections/requests and /api/inspections/requests/{id}/report.)',
+            ],
+            videos: [{ src: './videos/m4/07-check-request-status.webm', title: 'Demo: check request and inspection status' }],
+          },
+        ],
+      },
+      {
+        title: 'Next Steps',
+        items: [
+          '14/12 – 09/02: Code refactor and stakeholder meeting.',
+          '10/02 – 23/02: Map and geographic information.',
+          '24/02 – 09/03: Complaints and incidents.',
+          '10/03 – 23/03: Testing and bug fixing.',
+          '07/04 – 20/04: Integration with the real MyDoc.',
+          '21/04 – 04/05: User testing and feature improvements.',
+          '04/05 – 18/05: Data collection, analytics and stabilizing the final product.',
+          '19/05 – 25/05: Project documentation.',
+          '26/05 – 01/06: Final presentation.',
+          '04/06: STUDENTS@DETI (demo, poster, video and technical report).',
+        ],
+      },
     ],
   },
   {

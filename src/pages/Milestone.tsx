@@ -9,6 +9,7 @@ import {
   type MilestoneImage,
   type MilestoneSection,
   type MilestoneSubsection,
+  type MilestoneVideo,
 } from '../data/site'
 import { NotFound } from './NotFound'
 
@@ -61,6 +62,26 @@ function FigureImage({ image }: { image: MilestoneImage }) {
           loading="lazy"
         />
       </a>
+    </figure>
+  )
+}
+
+function FigureVideo({ video }: { video: MilestoneVideo }) {
+  return (
+    <figure className="mt-4 w-full overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-sm dark:border-deep-line dark:bg-deep-card">
+      <video
+        src={video.src}
+        title={video.title}
+        aria-label={video.title}
+        controls
+        muted
+        playsInline
+        preload="metadata"
+        className="h-auto w-full rounded-lg bg-slate-900"
+      />
+      <figcaption className="px-1 pt-2 text-sm text-slate-600 dark:text-slate-400">
+        {video.caption ?? video.title}
+      </figcaption>
     </figure>
   )
 }
@@ -125,6 +146,9 @@ function SubsectionBlock({ subsection }: { subsection: MilestoneSubsection }) {
           ))}
         </div>
       )}
+      {subsection.videos?.map((v) => (
+        <FigureVideo key={v.src} video={v} />
+      ))}
       {subsection.pdf && (
         <div className="pt-2">
           <a
